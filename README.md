@@ -8,20 +8,28 @@ Periodic tasks compete for limited CPU time, and missed deadlines reveal whether
 
 The core schedules periodic jobs over bounded ticks using configured priorities. The independent EDF scheduler releases jobs at period boundaries, selects the earliest deadline, completes execution one tick at a time and counts missed deadlines and queued jobs.
 
+### Earliest-deadline-first tick simulation
+
+The EDF experiment releases periodic jobs, discards missed deadlines and executes the earliest ready deadline one tick at a time.
+
 ```mermaid
 flowchart TD
-    A["Periodic tasks and simulation ticks"]
-    B["Run priority scheduling"]
-    C["Run earliest-deadline-first replay"]
-    D["Deadline and utilization report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    A["Periodic task specifications and tick limit"] --> B["Initialize ready queue and counters"]
+    B --> C{"Simulation ticks remain?"}
+    C -->|No| L["Report completed, missed, pending and utilization"]
+    C -->|Yes| D["Count and remove overdue jobs"]
+    D --> E["Release tasks at period boundaries"]
+    E --> F{"Ready work available?"}
+    F -->|No| G["Record idle tick"]
+    F -->|Yes| H["Choose smallest deadline"]
+    H --> I["Execute one unit and decrement remaining cost"]
+    I --> J{"Job completed?"}
+    J -->|Yes| K["Remove job and increment completion"]
+    J -->|No| M["Retain job in ready set"]
+    G --> C
+    K --> C
+    M --> C
 ```
-
-The two branches use the same input. `deadline_scheduler.py` contributes its own findings to the report assembled by `scheduler_simulation.py`, so the results can be inspected side by side.
 
 ## Getting started
 
