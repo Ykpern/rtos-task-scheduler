@@ -1,0 +1,42 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "ticks": 12,
+      "tasks": [
+        {
+          "name": "a",
+          "period": 4,
+          "cost": 1,
+          "priority": 0
+        },
+        {
+          "name": "b",
+          "period": 6,
+          "cost": 2,
+          "priority": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "ticks": 12,
+      "tasks": [
+        {
+          "name": "a",
+          "period": 4,
+          "cost": 1,
+          "priority": 0
+        },
+        {
+          "name": "b",
+          "period": 6,
+          "cost": 2,
+          "priority": 1
+        }
+      ]
+    }
+  }
+]
